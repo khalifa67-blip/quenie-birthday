@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy Birthday, Quenie!</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="hearts" aria-hidden="true"></div>
+
+  <div class="card">
+    <div class="name-spotlight">
+      <span class="name-tag">✨ For My Sweet Quenie ✨</span>
+      <div class="quenie-name">Quenie</div>
+      <p class="from-line">With love from <strong>Khalifa (Riven)</strong> 🤍</p>
+    </div>
+
+    <h1>Happy Birthday, Quenie! 🎂💖</h1>
+
+    <p class="feelings">
+      Every moment with you brings a quiet warmth to my day. I love your smile,
+      your energy, and the way you make ordinary days feel special. On your birthday,
+      I just wanted to build something personal from the heart for you.
+    </p>
+
+    <div class="gallery">
+      <img src="quenie1.webp" alt="Quenie photo 1">
+      <img src="quenie2.webp" alt="Quenie photo 2">
+    </div>
+
+    <p class="song-caption">🎵 Now playing: <em>Birds of a Feather — Billie Eilish</em></p>
+    <button id="musicBtn" type="button">Play Music 🎵</button>
+    <audio id="bgMusic" src="song.mp3" loop></audio>
+
+    <button id="revealBtn" type="button">Open Your Birthday Wish 🎁✨</button>
+    <div id="secretMessage" class="hidden">
+      <p class="wish-title">🤍 A Little Promise for You, Quenie 🌹</p>
+      <p>
+        No matter how many miles are between us, what I feel for you is real, gentle,
+        and steady. Like the song says, I want to stay right by you until the day I die.
+        Happy Birthday, Quenie — here is to many more smiles ahead. 💕
+      </p>
+      <p class="sign-off">— Always yours, <strong>Khalifa (Riven)</strong></p>
+    </div>
+  </div>
+
+  <script>
+    var revealBtn = document.getElementById("revealBtn");
+    var secretMessage = document.getElementById("secretMessage");
+    var musicBtn = document.getElementById("musicBtn");
+    var bgMusic = document.getElementById("bgMusic");
+    var heartsBox = document.getElementById("hearts");
+
+    var fadeInterval = null;
+
+    revealBtn.addEventListener("click", function () {
+      secretMessage.classList.toggle("hidden");
+      if (secretMessage.classList.contains("hidden")) {
+        revealBtn.textContent = "Open Your Birthday Wish 🎁✨";
+      } else {
+        revealBtn.textContent = "Close Birthday Wish 🤍";
+      }
+    });
+
+    function fadeVolumeTo(targetVolume, onComplete) {
+      clearInterval(fadeInterval);
+      fadeInterval = setInterval(function () {
+        var diff = targetVolume - bgMusic.volume;
+        if (Math.abs(diff) <= 0.04) {
+          bgMusic.volume = targetVolume;
+          clearInterval(fadeInterval);
+          if (onComplete) {
+            onComplete();
+          }
+        } else if (diff > 0) {
+          bgMusic.volume = Math.min(1, bgMusic.volume + 0.04);
+        } else {
+          bgMusic.volume = Math.max(0, bgMusic.volume - 0.04);
+        }
+      }, 120);
+    }
+
+    musicBtn.addEventListener("click", function () {
+      if (bgMusic.paused) {
+        bgMusic.volume = 0.05;
+        bgMusic.play().then(function () {
+          fadeVolumeTo(0.65);
+          musicBtn.textContent = "Pause Music ⏸️";
+        }).catch(function () {
+          musicBtn.textContent = "Put song.mp3 in folder 🎵";
+        });
+      } else {
+        fadeVolumeTo(0, function () {
+          bgMusic.pause();
+          musicBtn.textContent = "Play Music 🎵";
+        });
+      }
+    });
+
+    var symbols = ["💖", "💕", "💗", "🌹", "🤍", "✨"];
+
+    function createFloatItem() {
+      var item = document.createElement("span");
+      item.className = "floating-heart";
+      item.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+
+      var size = 18 + Math.round(Math.random() * 14);
+      var drift = Math.round(Math.random() * 44 - 22);
+      var duration = (6.5 + Math.random() * 4.5).toFixed(1);
+
+      item.style.fontSize = size + "px";
+      item.style.left = Math.round(Math.random() * 88 + 4) + "%";
+      item.style.setProperty("--drift", drift + "px");
+      item.style.animationDuration = duration + "s";
+
+      heartsBox.appendChild(item);
+
+      setTimeout(function () {
+        if (item.parentNode) {
+          item.parentNode.removeChild(item);
+        }
+      }, 11500);
+    }
+
+    for (var i = 0; i < 7; i++) {
+      setTimeout(createFloatItem, i * 400);
+    }
+    setInterval(createFloatItem, 1100);
+  </script>
+</body>
+</html>
